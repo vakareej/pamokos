@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="lt"><head><meta charset="utf-8"><title>Pamokų perkėlimas</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Pasirinkite naują pamokos laiką."><meta property="og:title" content="Pamokų perkėlimas"><meta property="og:description" content="Pasirinkite jums patogų pamokos laiką.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%234338ca'/><circle cx='16' cy='16' r='6' fill='white'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--ink:#111827;--soft:#5b6270;--line:#e5e7eb;--ind:#4338ca;--tint:#eef2ff;--gr:#15803d;--grt:#f0fdf4;--red:#c81e1e;color-scheme:light}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif}
+.wrap{max-width:860px;margin:auto;padding-inline:18px}header{border-bottom:1px solid var(--line);padding:16px 0}.logo{font-size:21px;font-weight:800;letter-spacing:-.02em}.logo i{color:var(--ind);font-style:normal}
+main{padding-block:28px 80px}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,7vw,42px);line-height:1.1;font-weight:800;letter-spacing:-.02em}h2{font-size:20px;line-height:1.25}
+.lead{margin-top:10px;color:var(--soft);max-width:60ch}.soft{color:var(--soft);font-size:15px}
+.card{border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 26px #1118270d;padding:22px;background:#fff}
+button{font:inherit;color:inherit;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:1px solid #d1d5db;border-radius:99px;background:#fff;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--ind)}:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}.pri{background:var(--ind);border-color:var(--ind);color:#fff}.txt{border-color:transparent;color:var(--ind);background:none;padding:0 8px}button:disabled{cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:22px}.cal>span{text-align:center;font-size:14px;color:var(--soft);font-weight:600}
+.cal div,.cal a{min-height:66px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#9ca3af;line-height:1.1;text-decoration:none}.cal small{font-size:13px}.dt{display:inline-block;width:6px;height:6px;border-radius:9px;background:#16a34a;margin:0 1px;vertical-align:middle}.cal .hol{background:#fff7ed;color:#b45309}.cal a{background:var(--grt);color:var(--ink);font-weight:700}.cal a small{color:var(--gr);font-weight:600}.cal a.full{background:#f3f4f6;color:#6b7280}.cal a.full small{color:#6b7280}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:22px}.days .card{scroll-margin-top:16px}.ts{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:9px;margin-top:14px}
+.ts button{background:var(--tint);border-color:#c7d2fe;color:var(--ind);font-weight:700;font-size:18px;min-height:54px;padding:0}.ts button:hover{background:var(--ind);color:#fff}.ts button:disabled{background:#f3f4f6;border-color:#f3f4f6;color:#6b7280;font-size:14px;font-weight:500;flex-direction:column;line-height:1.2}.ts button.me:disabled{background:var(--grt);color:var(--gr);font-weight:700}
+.mine{background:var(--grt);border-color:#bbf7d0;margin-top:22px}.li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #dcfce7}.adm .li{border-color:#f0f1f4}
+dialog{border:0;border-radius:22px;width:min(440px,calc(100vw - 24px));padding:24px;color:var(--ink);box-shadow:0 24px 60px #11182733}dialog::backdrop{background:#11182766}form{display:grid;gap:14px;margin-top:16px}label{display:grid;gap:6px;font-size:15px;color:var(--soft)}input{font:inherit;color:var(--ink);font-size:18px;min-height:50px;width:100%;padding:8px 14px;border:1px solid #d1d5db;border-radius:12px;background:#fff}.err{color:var(--red);font-weight:600;font-size:15px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.row label{flex:1 1 140px}
+</style></head><body>
+<header><div class="wrap"><span class="logo">mat<i>·</i>pamokos</span></div></header>
+<main class="wrap"><h1 id="h">Pasirinkite naują pamokos laiką</h1><p class="lead" id="lead">Vasario 1-5 d. pamokų nebus, todėl tos savaitės pamokas perkeliame į savaitgalius. Paspauskite jums tinkamą laiką ir įrašykite vaiko vardą. Jei tą savaitę turite dvi pamokas, pasirinkite du laikus.</p>
+<div id="app"><p class="soft" style="margin-top:24px">Kraunami laikai…</p></div></main>
+<dialog id="dlg"></dialog>
+<script>
+{
+const API='https://script.google.com/macros/s/AKfycbz_1VeG3j1ok6JXXH0QKr9cCOiDJuOTEu5FRVCHFW0Cmf851Io1YwFT0ySXabJfEe5zdA/exec';
+const $=(s,e=document)=>e.querySelector(s),app=$('#app'),dlg=$('#dlg');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const D7=['Pr','An','Tr','Kt','Pn','Št','Sk'],DN=['pirmadienis','antradienis','trečiadienis','ketvirtadienis','penktadienis','šeštadienis','sekmadienis'],MG=['sausio','vasario','kovo','balandžio','gegužės','birželio','liepos','rugpjūčio','rugsėjo','spalio','lapkričio','gruodžio'];
+const p2=n=>String(n).padStart(2,'0'),dt=s=>new Date(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10)),iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),add=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)},wd=s=>(dt(s).getDay()+6)%7;
+const dl=s=>MG[+s.slice(5,7)-1]+' '+ +s.slice(8,10)+' d.',cap=s=>s[0].toUpperCase()+s.slice(1),full=s=>cap(dl(s))+', '+DN[wd(s)];
+const HOL=['2027-02-01','2027-02-05'],key=(location.hash.match(/^#valdyti-([a-z0-9]+)$/)||[])[1];
+let mine=[],data=null,busy=false;try{mine=JSON.parse(localStorage.getItem('pamokos')||'[]')}catch{}
+const keep=()=>{try{localStorage.setItem('pamokos',JSON.stringify(mine))}catch{}};
+const post=o=>fetch(API,{method:'POST',body:JSON.stringify(o)}).then(r=>r.json());
+const token=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(b=>p2(b.toString(16))).join('');
+const laik=n=>n==0?'užimta':n+' '+(n%10==1&&n!=11?'laikas':n<10||n>20?'laikai':'laikų');
+const past=s=>s.d+' '+s.t<=data.now;
+function cal(S,link=true){const ds=[...new Set(S.map(s=>s.d))].sort();if(!ds.length)return'';const a=add(ds[0],-wd(ds[0])),z=add(ds.at(-1),6-wd(ds.at(-1)));let h=D7.map(x=>`<span>${x}</span>`).join('');
+  for(let d=a;d<=z;d=add(d,1)){const X=S.filter(s=>s.d==d),f=X.filter(s=>s.free&&!past(s)).length,n=+d.slice(8);h+=X.length?`<a href="#d${d}" data-go="${d}" class="${f?'':'full'}">${n}<small aria-label="${laik(f)}">${f?'<i class="dt"></i>'.repeat(Math.min(f,5)):'užimta'}</small></a>`:d>=HOL[0]&&d<=HOL[1]?`<div class="hol">${n}<small>nėra</small></div>`:`<div>${n}</div>`}
+  return`<div class="cal">${h}</div>`}
+function draw(){if(!data)return;const S=data.slots;if(key)return admin(S);
+  mine=mine.filter(m=>S.some(s=>s.d==m.d&&s.t==m.t&&!s.free));keep();
+  const free=S.some(s=>s.free&&!past(s));
+  app.innerHTML=(mine.length?`<section class="card mine"><h2>Jūsų pasirinkti laikai</h2><div style="margin-top:12px">${mine.map((m,i)=>`<div class="li"><span><b>${esc(m.name)}</b><br>${full(m.d)}, ${m.t}</span><button class="txt" data-c="${i}">Atšaukti</button></div>`).join('')}</div></section>`:'')
+  +cal(S)+`<p class="soft" style="margin-top:12px"><i class="dt"></i> laisvi laikai</p>`
+  +(free?'':'<p class="card" style="margin-top:18px"><b>Visi laikai jau užimti.</b> Parašykite man, ir ką nors sugalvosime.</p>')
+  +`<div class="days">${[...new Set(S.map(s=>s.d))].map(d=>`<section class="card" id="d${d}"><h2>${full(d)}</h2><div class="ts">${S.filter(s=>s.d==d).map(s=>{const m=mine.some(x=>x.d==s.d&&x.t==s.t),ok=s.free&&!past(s);return`<button ${ok?`data-d="${s.d}" data-t="${s.t}"`:'disabled'} class="${m?'me':''}">${s.t}${ok?'':`<span>${m?'jūsų':'užimta'}</span>`}</button>`}).join('')}</div></section>`).join('')}</div>`}
+function admin(S){$('#h').textContent='Laikai tėvams';const taken=S.filter(s=>!s.free).length,url=location.href.split('#')[0];$('#lead').textContent='Šį puslapį matai tik tu. Tėvai mato tik laikus, be vardų.';
+  app.innerHTML=`<div class="row" style="margin-top:18px;align-items:center"><button class="pri" id="cp">Kopijuoti nuorodą tėvams</button><span class="soft">Pasirinkta ${taken} iš ${S.length}</span></div>${cal(S)}
+  <div class="days adm">${[...new Set(S.map(s=>s.d))].map(d=>`<section class="card" id="d${d}"><h2 style="margin-bottom:10px">${full(d)}</h2>${S.filter(s=>s.d==d).map(s=>`<div class="li"><span><b>${s.t}</b> ${s.free?'<span class="soft">laisva</span>':esc(s.name)}</span><button class="txt" data-ad="${s.free?'del':'free'}" data-d="${s.d}" data-t="${s.t}">${s.free?'Ištrinti':'Atlaisvinti'}</button></div>`).join('')}</section>`).join('')}</div>
+  <section class="card" style="margin-top:18px"><h2>Pridėti laiką</h2><form id="af" class="row" style="display:flex"><label>Diena<input id="ad" type="date" required value="${S.at(-1)?.d||'2027-02-06'}"></label><label>Laikas<input id="at" type="time" required value="15:00"></label><button class="pri">Pridėti</button></form></section>`;
+  $('#cp').onclick=async e=>{try{await navigator.clipboard.writeText(url);e.target.textContent='Nukopijuota'}catch{e.target.textContent=url}};
+  $('#af').onsubmit=e=>{e.preventDefault();adm('add',$('#ad').value,$('#at').value)}}
+async function adm(act,d,t){if(busy)return;busy=true;app.style.opacity=.5;try{const r=await post({act,d,t,key});if(r.ok)data=r;else throw 0;draw()}catch{fail()}app.style.opacity='';busy=false}
+function pick(d,t){dlg.innerHTML=`<h2>${full(d)}, ${t}</h2><form><label>Vaiko vardas<input id="nm" name="n" required maxlength="40" autocomplete="off" value="${esc(mine[0]?.name||'')}"></label><p class="err" hidden></p><button class="pri">Patvirtinti laiką</button><button type="button" class="txt" data-x>Grįžti</button></form>`;dlg.showModal();$('[data-x]',dlg).onclick=()=>dlg.close();
+  $('form',dlg).onsubmit=async e=>{e.preventDefault();if(busy)return;const name=$('#nm').value.trim(),er=$('.err',dlg),b=$('.pri',dlg);if(!name)return;busy=true;b.disabled=true;b.textContent='Saugoma…';er.hidden=true;const tok=token();
+    try{const r=await post({act:'pick',d,t,name,tok});if(r.slots)data=r;
+      if(r.ok){mine.push({d,t,name,tok});keep();draw();dlg.innerHTML=`<h2>Ačiū, laikas užrašytas!</h2><p style="margin:12px 0 18px"><b>${esc(name)}</b><br>${full(d)}, ${t}</p><button class="pri" data-x>Gerai</button>`;$('[data-x]',dlg).onclick=()=>{dlg.close();scrollTo({top:0,behavior:'smooth'})}}
+      else{draw();er.textContent=r.err=='taken'||r.err=='gone'?'Šį laiką ką tik užėmė kitas. Pasirinkite kitą.':'Nepavyko. Pabandykite dar kartą.';er.hidden=false;b.disabled=false;b.textContent='Patvirtinti laiką'}
+    }catch{er.textContent='Nėra ryšio. Pabandykite dar kartą.';er.hidden=false;b.disabled=false;b.textContent='Patvirtinti laiką'}busy=false}}
+function cancel(i){const m=mine[i];dlg.innerHTML=`<h2>Atšaukti šį laiką?</h2><p style="margin:12px 0 18px"><b>${esc(m.name)}</b><br>${full(m.d)}, ${m.t}</p><div class="row"><button class="pri" data-y>Taip, atšaukti</button><button data-x>Ne</button></div>`;dlg.showModal();$('[data-x]',dlg).onclick=()=>dlg.close();
+  $('[data-y]',dlg).onclick=async e=>{if(busy)return;busy=true;e.target.textContent='Atšaukiama…';try{const r=await post({act:'cancel',d:m.d,t:m.t,tok:m.tok});if(r.slots){data=r;mine.splice(i,1);keep();draw()}dlg.close()}catch{e.target.textContent='Nepavyko, bandykite dar kartą'}busy=false}}
+const fail=()=>{app.insertAdjacentHTML('afterbegin','<p class="err" style="margin-top:20px">Nepavyko pasiekti laikų. Perkraukite puslapį po minutės.</p>')};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();$('#d'+a.dataset.go).scrollIntoView({behavior:'smooth',block:'center'});return}const b=e.target.closest('main button');if(!b)return;const x=b.dataset;if(x.ad)adm(x.ad,x.d,x.t);else if(x.d)pick(x.d,x.t);else if(x.c)cancel(+x.c)});
+const load=()=>(key?post({act:'list',key}):fetch(API).then(r=>r.json())).then(r=>{if(!r.ok)throw 0;data=r;if(!dlg.open)draw()});
+load().catch(()=>{app.innerHTML='';fail()});setInterval(()=>{if(!document.hidden&&!busy&&data&&!dlg.open&&!app.contains(document.activeElement?.closest?.('form')))load().catch(()=>{})},45000);
+}
+</script></body></html>
